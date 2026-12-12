@@ -1,0 +1,10 @@
+# Replace the hostname. Do not expose the REST API or enable request body logs.
+dot.example.com {
+    @connector path /mcp /.well-known/oauth-protected-resource /.well-known/oauth-protected-resource/mcp /.well-known/oauth-authorization-server /oauth/authorize /oauth/register /oauth/token /oauth/revoke
+    handle @connector {
+        reverse_proxy 127.0.0.1:8787
+    }
+    handle {
+        respond 404
+    }
+}

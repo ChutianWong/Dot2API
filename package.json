@@ -1,0 +1,24 @@
+{
+  "name": "dot2api",
+  "version": "0.1.0",
+  "description": "A self-hosted bridge between a personal ChatGPT Dot and OpenAI-compatible clients, with a separate text-only backend.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "bin": {
+    "dot2api": "./bin/dot2api.mjs"
+  },
+  "scripts": {
+    "start": "node bin/dot2api.mjs serve",
+    "demo": "node bin/dot2api.mjs demo",
+    "test": "node --test --test-reporter=spec",
+    "bench": "node scripts/bench.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ChutianWong/Dot2API.git"
+  }
+}
