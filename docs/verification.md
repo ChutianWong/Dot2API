@@ -1,6 +1,6 @@
 # Verifying the v0.1.0 preview
 
-The reference runs used simulated workers on loopback. They checked the gateway and client libraries without a live Dot or inference model.
+The owner tests used a simulated Dot. A separate member test used a real local language model. All requests in these checks stayed on loopback.
 
 ## Core checks
 
@@ -21,6 +21,14 @@ The official OpenAI Python SDK (v3.68.0) and Node.js SDK (v7.59.0) both passed m
 - [Node.js smoke test](../scripts/sdk_smoke.mjs) — install `openai@7.59.0` in a scratch directory with `npm install --no-save openai@7.59.0`. From that directory, run `node "$REPO/scripts/sdk_smoke.mjs"` with `REPO` set to the checkout root. The script resolves the SDK from the working directory.
 
 Installing SDK dependencies may require network access. The smoke tests use temporary credentials and a local gateway.
+
+## Member isolation with a local model
+
+Two temporary member keys sent four interleaved questions to [llama.cpp b13171](https://github.com/ggml-org/llama.cpp/releases/tag/b13171) running [SmolLM2-135M-Instruct Q4_K_M](https://huggingface.co/unsloth/SmolLM2-135M-Instruct-GGUF/tree/9e6855bc4be717fca1ef21360a1db4b29d5c559a) on CPU. The run covered Chat Completions and Responses with streaming on and off. Each client received the exact text its own inference request returned.
+
+The provider received one user message per call, without credentials, prior turns or tools. The gateway refused member access to owner jobs (403) and MCP (401), rejected history and tool declarations (400), and rejected a revoked key (401). After the model stopped, a valid member received `503 text_unavailable`. The personal job table stayed empty.
+
+To check your own installation, follow [local text setup](setup.md#local-text-for-members) with a disposable member key. Ask a different short question on each route. Stop the model and repeat the request without streaming to check the HTTP error. Review the provider's logging and memory settings separately.
 
 ## Mixed load
 
