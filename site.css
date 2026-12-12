@@ -1,0 +1,331 @@
+:root {
+  --paper: #f9f8f4;
+  --ink: #1b1c19;
+  --soft: #595b55;
+  --line: #d7d7ce;
+  --spot: #eb4d28;
+  --emphasis: #af3616;
+  --mono: "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --gutter: clamp(24px, 6vw, 110px);
+  --split: 41fr 59fr;
+  --gap: clamp(36px, 4vw, 70px);
+  color-scheme: light;
+  font: 16px/1.5 "Segoe UI", "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+* { box-sizing: border-box }
+body, p, h1, h2, pre, dl, dd { margin: 0 }
+a { text-decoration: none; color: inherit }
+button {
+  background: none;
+  border: 0;
+  font: inherit;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+}
+button, a { touch-action: manipulation; -webkit-tap-highlight-color: transparent }
+button:focus-visible, a:focus-visible { outline: 3px solid #2966b0; outline-offset: 4px }
+[hidden] { display: none !important }
+::selection { color: var(--ink); background: #ffcfb9 }
+code { font-family: var(--mono) }
+.symbols { position: absolute; width: 0; height: 0 }
+.icon {
+  width: 1.1em;
+  height: 1.1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+.wrap { width: min(100% - var(--gutter) * 2, 1232px); margin-inline: auto }
+.skip {
+  position: absolute;
+  z-index: 3;
+  left: 12px;
+  top: -150px;
+  background: white;
+  padding: 12px;
+}
+.skip:focus { top: 12px }
+.masthead, nav, nav a, #language, .brand, .repo, .demo-head, .routes, #run, .demo-note,
+#provider, .terminal-head, #copy-command, footer, footer a, footer div, .eyebrow {
+  display: flex;
+  align-items: center;
+}
+.masthead, .demo-head, .demo-note, .terminal-head, footer { justify-content: space-between }
+.masthead { min-height: 88px; border-bottom: 1px solid var(--line) }
+.brand {
+  font: 700 25px/1 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  letter-spacing: -.06em;
+  gap: 5px;
+}
+nav { gap: clamp(24px, 2.8vw, 44px) }
+nav, footer { font-size: 15px; font-weight: 500 }
+nav a, footer a, #language { min-height: 44px; gap: 5px }
+nav a .icon, footer a .icon { width: .9em; height: .9em }
+#language { gap: 7px; font-size: 14px }
+#language .icon { width: 18px; height: 18px; stroke-width: 1.4 }
+#language::before { content: ""; height: 18px; border-left: 1px solid var(--line); margin-right: 1.6vw }
+
+/* A spread on wide screens, a single reading order on phones. */
+.hero, .reference {
+  display: grid;
+  grid-template-columns: var(--split);
+  gap: var(--gap);
+  border-bottom: 1px solid var(--line);
+}
+.hero { align-items: center; padding-block: clamp(64px, 6.4vw, 96px) }
+.hero > *, .reference > * { min-width: 0 }
+.eyebrow, .simulation, .terminal-title {
+  text-transform: uppercase;
+  letter-spacing: .095em;
+  font: 500 12px/1.5 var(--mono);
+}
+.eyebrow { gap: 10px; margin-bottom: 24px }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--spot) }
+h1 {
+  font: 600 clamp(74px, 7.85vw, 111px)/.95 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  letter-spacing: -.064em;
+  margin-left: -.05em;
+}
+h1 em { font: italic 1.025em/.93 Georgia, "Times New Roman", serif; letter-spacing: -.065em }
+h1 .period { color: var(--spot); display: inline-block; font: bold .98em/.5 Georgia, serif }
+.second-line { white-space: nowrap }
+.intro p {
+  color: #50524c;
+  max-width: 40ch;
+  margin-top: 26px;
+  font-size: clamp(17px, 1.39vw, 20px);
+  letter-spacing: -.012em;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.repo {
+  margin-top: 32px;
+  gap: 24px;
+  padding: 0 21px;
+  width: fit-content;
+  min-height: 52px;
+  border-radius: 9px;
+  color: white;
+  background: var(--ink);
+  font-weight: 600;
+  letter-spacing: -.012em;
+}
+.repo .icon { width: 19px; height: 19px }
+
+/* The route is also the step picker. Each station has a full-column hit area. */
+.demo { position: relative; container-type: inline-size }
+.demo-head { gap: 8px; flex-wrap: wrap }
+.routes { padding: 4px; background: #eaeae3; border-radius: 10px }
+.routes button {
+  min-height: 37px;
+  padding-inline: 16px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--soft);
+}
+.routes button[aria-pressed=true] {
+  color: var(--ink);
+  background: #fff;
+  box-shadow: 0 1px 3px #1f211220, 0 0 0 1px #23272008;
+}
+.simulation { color: var(--soft); font-size: 11px }
+.chart {
+  position: relative;
+  margin: 18px 0 0;
+  --labels: 52px;
+  height: calc(44cqw + var(--labels));
+}
+#wave { display: block; width: 100%; height: calc(100% - var(--labels)) }
+#steps { position: absolute; inset: 0; display: flex }
+#steps button {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--soft);
+}
+.step-label {
+  position: absolute;
+  height: var(--labels);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  align-items: center;
+  line-height: 1.25;
+  padding: 0 2px 6px;
+  border-bottom: 1px solid var(--line);
+}
+#steps [aria-current=step] .step-label {
+  color: var(--emphasis);
+  font-weight: 650;
+  box-shadow: inset 0 -2px var(--spot);
+  border-color: var(--spot);
+}
+.station {
+  position: absolute;
+  left: 50%;
+  top: var(--level);
+  transform: translate(-50%, -50%);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2px solid currentColor;
+  box-shadow: 0 0 0 3px var(--paper);
+  color: var(--ink);
+}
+.passed .station { background: var(--spot); border-color: var(--spot) }
+[aria-current=step] .station {
+  width: 24px;
+  height: 24px;
+  background: var(--spot);
+  color: var(--spot);
+  box-shadow: 0 0 0 2px var(--paper), inset 0 0 0 4px var(--paper);
+}
+.closed .station { border-radius: 4px }
+.reader { display: flex; align-items: flex-start; gap: 20px; margin-top: 22px }
+#run {
+  flex: none;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  min-width: 122px;
+  padding-inline: 12px;
+  border: 1px solid #868880;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 8px;
+}
+#run .icon { width: 16px; height: 16px; color: var(--emphasis) }
+.readout { flex: 1; min-width: 0; min-height: 70px }
+.detail { font: 13px/1.45 var(--mono); display: flex; align-items: baseline; gap: 12px }
+#counter { color: var(--emphasis); white-space: nowrap }
+#operation { overflow-wrap: anywhere }
+#description { color: var(--soft); font-size: 15px; margin-top: 5px; text-wrap: pretty }
+.demo-note { color: var(--soft); font-size: 13px; min-height: 44px; gap: 12px; line-height: 1.35 }
+#provider { min-height: 44px; gap: 8px; font-weight: 600; color: var(--ink); flex: none }
+.switch { width: 33px; height: 20px; border-radius: 20px; background: #76766d; padding: 3px }
+.switch::after { content: ""; display: block; width: 14px; height: 14px; border-radius: 50%; background: white }
+[aria-checked=true] .switch { background: var(--ink) }
+[aria-checked=true] .switch::after { transform: translateX(13px) }
+
+.reference { padding-block: clamp(44px, 4.5vw, 74px) }
+h2 { font-size: clamp(32px, 3.1vw, 44px); font-weight: 600; letter-spacing: -.055em; line-height: 1.15 }
+.reference p { color: var(--soft); margin-top: 12px; font-size: 16px; text-wrap: pretty }
+.reference p code { color: var(--ink); font-size: .95em }
+.terminal { background: #eeeee7; border-radius: 12px; padding: 10px 24px 23px }
+.terminal-head { margin-bottom: 7px }
+.terminal-title { color: var(--soft) }
+#copy-command { min-height: 44px; font-size: 14px; font-weight: 600; gap: 6px }
+#copy-command .icon { width: 17px; height: 17px }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font: clamp(13px, 1.1vw, 15px)/1.9 var(--mono) }
+#commands span { display: inline-block; width: 100%; position: relative; padding-left: 2ch; vertical-align: top }
+#commands span::before { content: "$"; position: absolute; left: 0; color: var(--emphasis); user-select: none }
+.endpoints > div { display: flex; align-items: baseline; justify-content: space-between; gap: 15px }
+.endpoints > div + div { border-top: 1px solid var(--line); padding-top: 16px }
+.endpoints > div:not(:last-child) { padding-bottom: 16px }
+dt { font: 15px/1.6 var(--mono) }
+dd { color: var(--soft); font-size: 15px; text-align: right }
+footer { min-height: 92px; font-size: 14px }
+footer div { gap: 7px; color: var(--soft) }
+footer div span { color: #83847b; padding-inline: 4px }
+
+:lang(zh-Hans) h1 { font: 650 clamp(56px, 5.85vw, 84px)/1.15 "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: -.065em }
+:lang(zh-Hans) h1 em { font: inherit }
+:lang(zh-Hans) h2 { letter-spacing: -.02em }
+@media (hover: hover) {
+  nav a:hover, footer a:hover, #language:hover, #copy-command:hover,
+  #provider:hover, .routes button:hover, #steps button:hover { color: var(--emphasis) }
+  #steps button:hover .station { border-color: var(--spot); scale: 1.08; transform-origin: 0 0 }
+  #run:hover { border-color: var(--ink); background: #eeeee7 }
+  .repo:hover { background: #353730 }
+  .repo:hover .icon { transform: translate(2px, -2px) }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .repo, #run, .repo .icon, .switch::after, .station { transition: transform .18s, background-color .18s, border-color .18s, scale .18s }
+}
+@media (max-width: 1090px) {
+  :root { --gutter: 4vw; --split: 40fr 60fr }
+  .reader { gap: 14px }
+  .routes button { padding-inline: 13px }
+  .intro p { max-width: 36ch }
+  #run { min-width: 110px }
+}
+@media (max-width: 880px) {
+  :root { --gutter: max(20px, 6vw); --gap: 32px; --split: minmax(0, 1fr) }
+  .wrap { max-width: 680px }
+  .masthead { min-height: 74px }
+  .hero { padding: 50px 0 30px; gap: 50px }
+  .intro p { max-width: 52ch; margin-top: 21px }
+  .repo { margin-top: 24px }
+  h1 { font-size: clamp(64px, 11vw, 90px) }
+  .eyebrow { margin-bottom: 18px }
+  .routes button { min-height: 44px; padding-inline: 16px }
+  .readout { min-height: 76px }
+  .reference { gap: 24px }
+  :lang(zh-Hans) h1 { font-size: clamp(48px, 9.5vw, 76px) }
+}
+@media (min-width: 581px) and (max-width: 880px) {
+  h1 { font-size: min(9.7vw, 78px) }
+  :lang(zh-Hans) h1 { font-size: min(8.7vw, 68px) }
+  h1 br { display: none }
+  .second-line { margin-left: .2em }
+}
+@container (max-width: 495px) {
+  .simulation { font-size: 10px; letter-spacing: .035em; max-width: 12ch; text-align: right }
+  .routes button { padding-inline: 11px; font-size: 13px }
+  #steps button { font-size: 12.5px }
+  .detail { gap: 8px; font-size: 12px; flex-wrap: wrap; row-gap: 3px }
+  .reader { gap: 12px; margin-top: 18px }
+  #run { font-size: 14px; min-width: 100px; padding-inline: 9px; gap: 5px }
+  .readout { min-height: 100px }
+  #description { font-size: 14px }
+  .demo-note { font-size: 12px }
+}
+@media (max-width: 580px) {
+  .brand { font-size: 21px; gap: 3px }
+  .brand img { width: 32px; height: 32px }
+  .masthead { min-height: 67px }
+  nav { font-size: 14px; gap: 18px }
+  .endpoint-link, #language::before { display: none }
+  .hero { padding-top: 39px; gap: 40px }
+  .eyebrow { font-size: 11px }
+  h1 { font-size: clamp(56px, 15.9vw, 78px) }
+  .intro p { font-size: 16.5px; margin-top: 17px }
+  .repo { min-height: 48px; margin-top: 21px; font-size: 15px; gap: 16px; padding-inline: 17px }
+  .terminal { padding: 6px 16px 18px }
+  pre { font-size: 13px; line-height: 1.7; word-break: break-all }
+  .reference p, dd { font-size: 14px }
+  .reference { gap: 20px; padding-block: 36px }
+  .reference p { margin-top: 9px }
+  .endpoints > div { flex-wrap: wrap; gap: 4px 12px }
+  dt { font-size: 13px }
+  footer { min-height: 75px }
+}
+@media (max-width: 400px) {
+  nav { gap: 14px }
+  #language .icon { display: none }
+  .routes button { padding-inline: 8px }
+  .demo-head { gap: 5px }
+  .demo-note { gap: 8px }
+  .endpoints > div { flex-direction: column }
+}
+@media (max-width: 355px) {
+  nav a:first-child { display: none }
+  .simulation { max-width: none; order: -1 }
+  .demo-head { align-items: start; flex-direction: column; gap: 12px }
+  .demo-note { flex-wrap: wrap }
+  .reader { flex-direction: column; gap: 12px }
+  .readout { min-height: 86px }
+}

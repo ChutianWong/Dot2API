@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="x-dns-prefetch-control" content="off">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Dot2API — Turn your ChatGPT Dot into an API</title>
+  <meta name="description" content="Turn your own ChatGPT Dot into a self-hosted, OpenAI-compatible API with MCP Events.">
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./site.css">
+  <script defer src="./site.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="out" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></symbol>
+    <symbol id="play" viewBox="0 0 20 20"><path fill="currentColor" stroke="none" d="M5 3.8q0-1.6 1.4-.8l10.3 6.1q1.5.9 0 1.8L6.4 17q-1.4.8-1.4-.8Z"/></symbol>
+    <symbol id="pause" viewBox="0 0 20 20"><path stroke-width="3.5" d="M6.5 4v12m7-12v12"/></symbol>
+    <symbol id="again" viewBox="0 0 20 20"><path d="M3 9a7 7 0 1 1 1.7 5.7M3 4v5h5"/></symbol>
+    <symbol id="copy" viewBox="0 0 20 20"><rect x="7" y="7" width="10" height="10" rx="1.7"/><path d="M13 4.5a1.5 1.5 0 0 0-1.5-1.6h-7A1.5 1.5 0 0 0 3 4.4v7A1.5 1.5 0 0 0 4.5 13"/></symbol>
+    <symbol id="check" viewBox="0 0 20 20"><path d="m3.7 10 4 4.2L16.3 5"/></symbol>
+  </svg>
+  <a class="skip" href="#main" data-zh="跳到正文">Skip to content</a>
+  <header class="wrap masthead">
+    <a class="brand" href="./index.html"><img alt="" src="./mark.svg" width="38" height="38">Dot2API</a>
+    <nav aria-label="Main" data-label-zh="主导航">
+      <a href="#start" data-zh="快速开始">Quick start</a>
+      <a class="endpoint-link" href="#endpoints" data-zh="接口">Endpoints</a>
+      <a href="https://github.com/ChutianWong/Dot2API/tree/main/docs"><span data-zh="文档">Docs</span><svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+      <button id="language" type="button" lang="zh-Hans" aria-label="切换到中文">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><ellipse cx="10" cy="10" rx="3.5" ry="8"/><path d="M2 10h16"/></svg>
+        <span>中文</span>
+      </button>
+    </nav>
+  </header>
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="headline">
+      <div class="intro">
+        <div class="eyebrow"><span class="dot"></span><span data-zh="开源 · 自托管">Open source / Self-hosted</span></div>
+        <h1 id="headline"><span data-zh="把你的 Dot">Your Dot,</span><br><span class="second-line"><em data-zh="变成">as an</em> <span>API</span><span class="period">.</span></span></h1>
+        <p data-zh="把自己的 ChatGPT Dot 变成兼容 OpenAI 的 API。代码发出请求，Dot 处理任务，答案直接返回给调用方。">Turn your ChatGPT Dot into an OpenAI-compatible API. Send a request from your code and get your Dot’s answer back.</p>
+        <a class="repo" href="https://github.com/ChutianWong/Dot2API"><span data-zh="在 GitHub 上查看">View on GitHub</span><svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+      </div>
+
+      <section class="demo" aria-label="Request simulator" data-label-zh="请求模拟器">
+        <div class="demo-head">
+          <div class="routes" role="group" aria-label="Request route" data-label-zh="请求路径">
+            <button type="button" id="personal" aria-pressed="true" data-zh="个人 Dot">Personal Dot</button>
+            <button type="button" id="member" aria-pressed="false" data-zh="成员文本">Member text</button>
+          </div>
+          <span class="simulation" data-zh="浏览器内模拟">Browser simulation</span>
+        </div>
+        <div class="chart">
+          <canvas id="wave" aria-hidden="true"></canvas>
+          <div id="steps" role="group" aria-label="Choose a step" data-label-zh="选择步骤"></div>
+        </div>
+        <div class="reader">
+          <button type="button" id="run">
+            <svg class="icon" aria-hidden="true"><use href="#play"/></svg>
+            <span>Run demo</span>
+          </button>
+          <div class="readout" role="status" aria-atomic="true">
+            <div class="detail"><span id="counter"></span><code id="operation"></code></div>
+            <p id="description"></p>
+          </div>
+        </div>
+        <div class="demo-note">
+          <span data-zh="仅演示流程，不会发出 API 请求。">No API calls are made.</span>
+          <button type="button" id="provider" role="switch" aria-label="Member provider online" data-label-zh="成员服务商在线" aria-checked="true" hidden>
+            <span>Provider online</span><span class="switch" aria-hidden="true"></span>
+          </button>
+        </div>
+        <noscript>Enable JavaScript to step through the local simulation.</noscript>
+      </section>
+    </section>
+
+    <section class="reference" aria-labelledby="start">
+      <div>
+        <h2 id="start" data-zh="快速开始">Quick start</h2>
+        <p data-zh="需要 Node.js ≥ 22.13，无运行时依赖。">Node.js ≥ 22.13 · Zero runtime dependencies</p>
+      </div>
+      <div class="terminal">
+        <div class="terminal-head">
+          <span class="terminal-title" data-zh="本地演示">Local demo</span>
+          <button type="button" id="copy-command"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span role="status" data-zh="复制">Copy</span></button>
+        </div>
+        <pre><code id="commands"><span>git clone https://github.com/ChutianWong/Dot2API.git</span>
+<span>cd Dot2API</span>
+<span>node bin/dot2api.mjs demo</span></code></pre>
+      </div>
+    </section>
+
+    <section class="reference" aria-labelledby="endpoints">
+      <div>
+        <h2 id="endpoints" data-zh="HTTP 接口">HTTP endpoints</h2>
+        <p><span data-zh="所有者模型">Owner model</span> <code>dot</code> · <span data-zh="成员模型">Member model</span> <code>text</code></p>
+      </div>
+      <dl class="endpoints">
+        <div><dt>/v1/chat/completions</dt><dd data-zh="对话补全">Chat completions</dd></div>
+        <div><dt>/v1/responses</dt><dd data-zh="生成回复">Responses</dd></div>
+        <div><dt>/v1/models</dt><dd data-zh="可用模型">Available models</dd></div>
+        <div><dt>/mcp</dt><dd data-zh="个人 Dot 连接">Personal Dot connection</dd></div>
+      </dl>
+    </section>
+  </main>
+  <footer class="wrap">
+    <div><img alt="" src="./mark.svg" width="25" height="25">Dot2API <span>/</span> MIT</div>
+    <a href="https://github.com/ChutianWong/Dot2API#readme">README<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+  </footer>
+</body>
+</html>
